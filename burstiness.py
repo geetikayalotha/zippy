@@ -20,6 +20,10 @@ def calc_burstiness(s : str) -> Tuple[Tuple[float, float]]:
             continue
         words = len(sentence.split(' '))
         lens.append((chars, words))
+    if not lens:
+        # An empty sample has no sentence lengths; std/var of [] return NaN, which then
+        # poisons every caller's average. Zero is the honest answer.
+        return ((0.0, 0.0), (0.0, 0.0))
     cd = (std([x[0] for x in lens]), var([x[0] for x in lens]))
     wd = (std([x[1] for x in lens]), var([x[1] for x in lens]))
     return (cd, wd)
